@@ -11,6 +11,7 @@ Tampermonkey userscripts that improve product and group selection on the CertiNe
 | [`certinext-ov-filter.js`](./certinext-ov-filter.js) | `us.certinext.io/addGroups*` and `sandbox-us.certinext.io/addGroups*` | Adds the same persistent tri-state filters to the Groups page's Select2 Products selector. |
 | [`certinext-sidebar-menu.js`](./certinext-sidebar-menu.js) | `us.certinext.io/*` and `sandbox-us.certinext.io/*` | Adds Organizations, Domains, and Public Link to the Certificates sidebar and activates the matching Orders tab. |
 | [`certinext-orders-last-filter.js`](./certinext-orders-last-filter.js) | `us.certinext.io/manageOrders*` and `sandbox-us.certinext.io/manageOrders*` | Remembers the Orders filter and restores it after viewing an order. |
+| [`certinext-issuance-delay.js`](./certinext-issuance-delay.js) | `us.certinext.io/manageOrders*` and `sandbox-us.certinext.io/manageOrders*` | Adds an Issuance Delay column to the Orders table. |
 
 The scripts are independent. Install only the ones you need.
 
@@ -46,6 +47,12 @@ When a valid Last Filter exists, the script runs early and intercepts CertiNext'
 After returning to Orders from another tab, it also restores the native-style search-history summary bar when CertiNext does not recreate it automatically.
 
 The saved state is kept separately for the production and sandbox hosts, using browser session storage plus persistent storage fallbacks. It is independent of CertiNext's named Saved Filters.
+
+## Issuance Delay
+
+`certinext-issuance-delay.js` adds an **Issuance Delay** column immediately after **Expires On** in the Orders table. For each order, it calculates the elapsed time from the displayed **Requested Date** to the implied issuance date. The issuance date is calculated as **Expires On minus 199 calendar days**, accounting for the certificate lifetime and daylight-saving-time transitions. CertiNext's displayed `DD Mon YYYY (HH:mm)` dates are parsed explicitly so their times are included. The column is rebuilt when CertiNext refreshes the table through filtering, pagination, or tab navigation.
+
+The calculation is a display-only enhancement to the page. It does not change CertiNext's native **Export to Excel** request.
 
 ## Product filter controls
 
