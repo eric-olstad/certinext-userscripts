@@ -12,6 +12,8 @@ Tampermonkey userscripts that improve product and group selection on the CertiNe
 | [`certinext-sidebar-menu.js`](./certinext-sidebar-menu.js) | `us.certinext.io/*` and `sandbox-us.certinext.io/*` | Adds Organizations, Domains, and Public Link to the Certificates sidebar and activates the matching Orders tab. |
 | [`certinext-orders-last-filter.js`](./certinext-orders-last-filter.js) | `us.certinext.io/manageOrders*` and `sandbox-us.certinext.io/manageOrders*` | Remembers the Orders filter and restores it after viewing an order. |
 | [`certinext-issuance-delay.js`](./certinext-issuance-delay.js) | `us.certinext.io/manageOrders*` and `sandbox-us.certinext.io/manageOrders*` | Adds an Issuance Delay column to the Orders table. |
+| [`certinext-groups-products-all.js`](./certinext-groups-products-all.js) | `us.certinext.io/groups*` and `sandbox-us.certinext.io/groups*` | Bulk-sets Products to All for the current Groups result set. |
+| [`certinext-groups-last-view.js`](./certinext-groups-last-view.js) | `us.certinext.io/groups*` and `sandbox-us.certinext.io/groups*` | Preserves Groups filters, sort, page number, and page size across reloads. |
 
 The scripts are independent. Install only the ones you need.
 
@@ -53,6 +55,18 @@ The saved state is kept separately for the production and sandbox hosts, using b
 `certinext-issuance-delay.js` adds an **Issuance Delay** column immediately after **Expires On** in the Orders table. For each order, it calculates the elapsed time from the displayed **Requested Date** to the implied issuance date. The issuance date is calculated as **Expires On minus 199 calendar days**, accounting for the certificate lifetime and daylight-saving-time transitions. CertiNext's displayed `DD Mon YYYY (HH:mm)` dates are parsed explicitly so their times are included. The column is rebuilt when CertiNext refreshes the table through filtering, pagination, or tab navigation.
 
 The calculation is a display-only enhancement to the page. It does not change CertiNext's native **Export to Excel** request.
+
+## Groups Products to All
+
+`certinext-groups-products-all.js` adds a guarded **Set Products to All** button to the Groups page. It reads the current Groups result set, loads each Group's complete edit form in the background, changes only the Products setting from **Specific** to **All**, and submits the full form while preserving the other fields.
+
+The script does not start automatically. It requires clicking the button and confirming the number of Groups before saving. Updates run sequentially and stop when a request or save response reports an error.
+
+## Groups Last View
+
+`certinext-groups-last-view.js` preserves the native Groups list request across reloads. It remembers the current filter parameters, sort order, page number, and page size, then applies them to the first Groups request after the next page load. State is stored separately for the production and sandbox hosts.
+
+To clear the saved state from the browser console, run `CertiNextGroupsLastView.clear()` while on the Groups page.
 
 ## Product filter controls
 
